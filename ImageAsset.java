@@ -4,5 +4,5 @@ class ImageAsset {
     public String getResolution() {
         return resolution;
     }
-    public String showInfo();
+    public void showInfo();
 }
