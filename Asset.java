@@ -1,10 +1,12 @@
-class Employee {
-    private String employeeId;
-    private String position;
-    public void updateInfo(String name, String position) {
+class Asset {
+    protected String name;
+    protected int fileSize;
+
+    public String getName() {
         return;
     }
-    public void changeDepartment(Department department) {
+    public int getFileSize() {
         return;
     }
+    public void showInfo();
 }
