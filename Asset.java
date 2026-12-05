@@ -3,10 +3,10 @@ class Asset {
     protected int fileSize;
 
     public String getName() {
-        return;
+        return Name;
     }
     public int getFileSize() {
-        return;
+        return FileSize;
     }
     public void showInfo();
 }
