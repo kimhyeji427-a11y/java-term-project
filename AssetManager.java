@@ -2,7 +2,7 @@ import java.util.Scanner;
 public class AssetManager { //자산등록, 목록 조회, 저장, 불러오기
     private ImageAsset assets [] = new ImageAsset[100]; //자산 최대 100개까지 등록 가능
     private static Scanner scanner = new Scanner(System.in); //사용자 입력을 받기 위한 Scanner
-    private int count =0;
+    private int count = 0;
 
     public void addAsset() {
         System.out.println("이미지 이름:");
@@ -18,11 +18,18 @@ public class AssetManager { //자산등록, 목록 조회, 저장, 불러오기
         System.out.println("해상도:");
         String resolution = scanner.nextLine();
 
+        ImageAsset newAsset = new ImageAsset(name, fileSize, resolution); //객체 생성
 
-
-
+        for (int i = 0; i < assets.length; i++) { //배열의 빈 자리에 저장
+            if (assets[i] == null) {
+                assets[i] = newAsset;
+                System.out.println("결과: 등록되었습니다.");
+                count +1; //저장 성공 0 -> 1
+                break;
+            }
+        }
     }
-    public void showAllAssets(){
+    public void showAllAssets() {
 
     }
     public void saveToFile() {
