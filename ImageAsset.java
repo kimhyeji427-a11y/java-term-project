@@ -2,13 +2,13 @@ public class ImageAsset extends Asset { //ImageAsset은 Asset을 상속받음
     private String resolution;
 
     public String getResolution() {
-        this.resolution = resolution;
         return resolution;
     }
 
     public ImageAsset(String name, int fileSize,String resolution)  {
 
         super(name,fileSize); //이름과 용량은 부모 클래스가 관리
+        this.resolution = resolution;
 
     }
 
