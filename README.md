@@ -119,5 +119,15 @@
 
 ### 참고 자료 및 문서 작성 시 AI 활용 범위
 
-- **참고 자료:** 실제 구현 과정에서 참고한 자료를 추후 작성할 예정이다.
+- **참고 자료**
+  - 상속과 메서드 오버라이딩 · [객체 지향 프로그래밍이란?](https://onlyfor-me-blog.tistory.com/367)
+  - `Scanner` 입력과 숫자 변환 예외 처리 · [8_2. 학생 관리 시스템 실습 문제](https://bhher.tistory.com/54?category=1205774)
+  - 반복 메뉴와 `switch`를 사용한 메뉴 선택 · [8_3. 도서 관리시스템](https://bhher.tistory.com/60)
+  - 배열을 사용한 등록·조회와 `default`를 사용한 메뉴 범위 검사 · [0310 JAVA - 배열 예제(학생 관리 프로그램)](https://jiwon38.tistory.com/15)
+  - `Integer.parseInt()`와 숫자 입력 예외 처리 · [JSON 백엔드 자바 6회차](https://jih3508.tistory.com/147)
+  - 텍스트 파일에 데이터를 쓰고 읽는 방법 · [[java] 파일 읽고,쓰기 사용법](https://jink1982.tistory.com/189)
+  - `BufferedWriter`로 저장하고 `BufferedReader.readLine()`으로 읽는 방법 · [[JAVA] 버퍼란? BufferedReader/Writer란? + 예제](https://onlyfor-me-blog.tistory.com/368)
+  - 배열의 데이터를 순회하며 파일에 저장하는 예제 · [파일·함수·배열을 파일에 저장하기](https://weiqing.tistory.com/116)
+  - `File.exists()`를 사용한 저장 파일 확인 · [파일 Class](https://weiqing.tistory.com/113)
+  - 쉼표로 구분된 파일 내용을 `split()`으로 나누고 객체로 복원하는 예제 · [[JAVA] 학생정보 출력 프로그램](https://0206cho.tistory.com/99)
 - **AI 활용 범위:** ChatGPT를 활용하여 프로젝트의 기능 범위, 운영 규칙, 클래스별 역할과 보고서 초안을 정리했다. 코드는 직접 작성하고, 동작 확인과 회고는 실제 개발 결과를 바탕으로 작성할 예정이다.
