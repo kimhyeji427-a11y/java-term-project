@@ -60,7 +60,7 @@
 - `Asset`에는 자산의 공통 정보를 모아 중복된 코드를 줄이도록 했다.
 - `ImageAsset`에는 이미지에 필요한 해상도를 추가하여 부모 클래스와 자식 클래스의 역할을 구분했다.
 - `AssetManager`에는 여러 자산의 등록, 조회, 저장 기능을 모아 관리하기 쉽게 했다.
-- `AssetManager`에 `main()`을 작성하여 총 세 개의 Java 파일로 구성할 계획이다.
+- `AssetManager`에 `main()`을 작성하여 총 세 개의 Java 파일로 구성했다.
 
 ## 03 ·  동작 확인
 
@@ -104,7 +104,7 @@
 
 ### Git 커밋 수 및 이력 링크
 
-- **Git 커밋 수** · `main` 브랜치 기준 31회 (이 README를 수정한 커밋 포함)
+- **Git 커밋 수** · `main` 브랜치 기준 31회 (프로젝트와 관련 없는 첫 커밋 제외)
 - **커밋 이력:** [GitHub 커밋 이력 확인](https://github.com/kimhyeji427-a11y/java-term-project/commits/main/)
 
 ### 참고 자료 및 문서 작성 시 AI 활용 범위
@@ -125,4 +125,4 @@
   - `while (true)`와 `switch`로 메뉴를 반복하고 `default`로 잘못된 번호 처리하기 · [Java 기초 6 - 메서드](https://eleunadeu.tistory.com/20)
   - `saveToFile()`과 `loadFromFile()`처럼 배열을 텍스트 파일에 저장하고 한 줄씩 읽기 · [파일·함수·배열 파일 완성판](https://weiqing.tistory.com/123)
   - `split()`에 `-1`을 전달해 해상도가 빈 값이어도 마지막 필드 유지하기 · [[JAVA] split() 메서드 정복하기](https://geniusjun4663.tistory.com/45)
-- **AI 활용 범위:** ChatGPT를 활용하여 프로젝트의 기능 범위, 운영 규칙, 클래스별 역할과 보고서 초안을 정리했다. 코드는 직접 작성하고, 동작 확인과 회고는 실제 개발 결과를 바탕으로 작성할 예정이다.
+- **AI 활용 범위:** ChatGPT를 활용하여 프로젝트의 기능 범위, 운영 규칙, 클래스별 역할과 보고서 초안을 정리했다. 코드는 직접 작성했고, 동작 확인과 회고는 실제 개발 결과를 바탕으로 작성했다.
