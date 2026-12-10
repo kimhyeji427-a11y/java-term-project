@@ -1,6 +1,7 @@
 import java.util.Scanner;
+import java.io.*;
 public class AssetManager { //자산등록, 목록 조회, 저장, 불러오기
-    private ImageAsset assets [] = new ImageAsset[100]; //자산 최대 100개까지 등록 가능
+    private ImageAsset assets[] = new ImageAsset[100]; //자산 최대 100개까지 등록 가능
     private static Scanner scanner = new Scanner(System.in); //사용자 입력을 받기 위한 Scanner
     private int count = 0;
 
@@ -24,20 +25,103 @@ public class AssetManager { //자산등록, 목록 조회, 저장, 불러오기
             if (assets[i] == null) {
                 assets[i] = newAsset;
                 System.out.println("결과: 등록되었습니다.");
-                count +1; //저장 성공 0 -> 1
+                count = count + 1; //저장 성공 0 -> 1
                 break;
             }
         }
     }
+
     public void showAllAssets() {
+        System.out.println("------------");
+        System.out.println("자산 목록");
+        System.out.println("-------------");
+
+        boolean hasAsset = false;
+        for (int i = 0; i < assets.length; i++) {
+            if (assets[i] != null) {
+                Asset asset = assets[i];
+                asset.showInfo();
+                hasAsset = true;
+            }
+        }
+        if (!hasAsset) { //동록된 자산이 없을 경우
+            System.out.println("등록된 자산이 없습니다.");
+        }
 
     }
-    public void saveToFile() {
 
+    public void saveToFile() {
+        FileWriter fw = null;
+        BufferedWriter bw = null;
+        try {
+            fw = new FileWriter("asset.txt"); //생성할 파일 명을 넣어줌
+            bw = new BufferedWriter(fw); //파일을 쓸 때는 버퍼 이용함
+
+            for (int i = 0; i < assets.length; i++) {
+                if (assets[i] !=null) {
+                    ImageAsset asset =assets[i];
+
+                    String content = asset.getName();
+                    content = content + "," + asset.getFileSize();
+                    content = content + "," + asset.getResolution();
+
+                    bw.write(content);
+                    bw.newLine();
+                }
+            }
+            bw.flush(); //버퍼의 내용을 파일에 씀
+        } catch (IOException e) {
+            e.printStackTrace();
+        } finally {
+            try {
+                if (bw != null) {
+                    bw.close();
+                }
+            } catch (IOException e) {
+                System.out.println("Bufferedwriter를 종료할 떄 에러 발생: " + e);
+            }
+        }
     }
     public void loadFromFile() {
+                FileReader rw = null;
+                BufferedReader br = null;
+                try{ //파일 읽기
+                    rw = new FileReader("asset.txt");
+                    br = new BufferedReader(rw);
 
-    }
+                    assets = new ImageAsset[100];
+                    count = 0;
+
+                    String readLine = null; //파일 한줄 씩 읽기
+                    while ((readLine =br.readLine()) != null) {
+                        if (count >= assets.length) {
+                            break;
+                        }
+                        String[] Assetassets = readLine.split(",");
+
+                        String name = Assetassets[0];
+                        int fileSize = Integer.parseInt(Assetassets[1]);
+                        String resolution = Assetassets[2];
+
+                        ImageAsset newAsset = new ImageAsset(name, fileSize,resolution);
+                        assets[count] = newAsset;
+                        count = count + 1;
+
+                    }
+                catch (IOException e){
+                    System.out.println(e);
+                }finally{
+                    try {
+                        rw.close();
+                    } catch (IOException e) {
+                    }
+                    try {
+                        br.close();
+                    } catch (IOException e) {
+                    }
+                }
+            }
+
     public void main() {
         while (true) {
             System.out.println("1. 이미지 자산 등록 ");
