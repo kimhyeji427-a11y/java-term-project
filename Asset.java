@@ -8,10 +8,11 @@ public class Asset {
     }
 
     public String getName() {
+
         return name;
+
     }
     public int getFileSize() {
-
         return fileSize;
     }
 

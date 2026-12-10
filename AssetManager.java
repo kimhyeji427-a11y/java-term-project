@@ -9,12 +9,34 @@ public class AssetManager { //자산등록, 목록 조회, 저장, 불러오기
         System.out.println("이미지 이름:");
         String name = scanner.nextLine();
 
-        System.out.println("용량:");
-        int fileSize = Integer.parseInt(scanner.nextLine());
-        if (fileSize <= 0) {
-            System.out.println("용량은 0보다 커야 합니다.");
+        if (name.isBlank()) {
+            System.out.println("이미지 이름을 입력해주세요.");
             return;
         }
+
+        for (int i = 0; i < assets.length; i++) {
+            if (assets[i] != null && assets[i].getName().equals(name)) {
+                System.out.println("이미 등록된 이미지 이름입니다.");
+                return;
+            }
+        }
+        if (count >= assets.length) {
+            System.out.println("이미지 자산은 최대 100까지 등록할 수 있습니다.");
+            return;
+        }
+        System.out.println("용량:");
+        int fileSize;
+        try {
+            fileSize = Integer.parseInt(scanner.nextLine());
+        } catch (Exception e) {
+            System.out.println("용량은 숫자로 입력해주세요. ");
+            return;
+        }
+
+            if (fileSize <= 0) {
+                System.out.println("용량은 0보다 커야 합니다.");
+                return;
+            }
 
         System.out.println("해상도:");
         String resolution = scanner.nextLine();
@@ -25,7 +47,7 @@ public class AssetManager { //자산등록, 목록 조회, 저장, 불러오기
             if (assets[i] == null) {
                 assets[i] = newAsset;
                 System.out.println("결과: 등록되었습니다.");
-                count = count + 1; //저장 성공 0 -> 1
+                count = count + 1; //저장 성공 0 -> +1
                 break;
             }
         }
@@ -50,7 +72,9 @@ public class AssetManager { //자산등록, 목록 조회, 저장, 불러오기
 
     }
 
-    public void saveToFile() {
+    public boolean saveToFile() {
+        boolean saved = false;
+
         FileWriter fw = null;
         BufferedWriter bw = null;
         try {
@@ -58,8 +82,8 @@ public class AssetManager { //자산등록, 목록 조회, 저장, 불러오기
             bw = new BufferedWriter(fw); //파일을 쓸 때는 버퍼 이용함
 
             for (int i = 0; i < assets.length; i++) {
-                if (assets[i] !=null) {
-                    ImageAsset asset =assets[i];
+                if (assets[i] != null) {
+                    ImageAsset asset = assets[i];
 
                     String content = asset.getName();
                     content = content + "," + asset.getFileSize();
@@ -69,7 +93,8 @@ public class AssetManager { //자산등록, 목록 조회, 저장, 불러오기
                     bw.newLine();
                 }
             }
-            bw.flush(); //버퍼의 내용을 파일에 씀
+            bw.flush();//버퍼의 내용을 파일에 씀
+            saved = true;
         } catch (IOException e) {
             e.printStackTrace();
         } finally {
@@ -79,50 +104,59 @@ public class AssetManager { //자산등록, 목록 조회, 저장, 불러오기
                 }
             } catch (IOException e) {
                 System.out.println("Bufferedwriter를 종료할 떄 에러 발생: " + e);
+                saved = false;
+            }
+        }
+        return saved;
+    }
+
+    public void loadFromFile() {
+        File file = new File("asset.txt");
+
+        if (!file.exists()) {
+            return;
+        }
+        FileReader rw = null;
+        BufferedReader br = null;
+        try { //파일 읽기
+            rw = new FileReader("asset.txt");
+            br = new BufferedReader(rw);
+
+            assets = new ImageAsset[100];
+            count = 0;
+
+            String readLine = null; //파일 한줄 씩 읽기
+            while ((readLine = br.readLine()) != null) {
+                if (count >= assets.length) {
+                    break;
+                }
+                String[] Assetassets = readLine.split(",",-1);
+
+                String name = Assetassets[0];
+                int fileSize = Integer.parseInt(Assetassets[1]);
+                String resolution = Assetassets[2];
+
+                ImageAsset newAsset = new ImageAsset(name, fileSize, resolution);
+                assets[count] = newAsset;
+                count = count + 1;
+            }
+        } catch (IOException e) {
+            System.out.println(e);
+        } finally {
+            try {
+                rw.close();
+            } catch (IOException e) {
+            }
+            try {
+                br.close();
+            } catch (IOException e) {
             }
         }
     }
-    public void loadFromFile() {
-                FileReader rw = null;
-                BufferedReader br = null;
-                try{ //파일 읽기
-                    rw = new FileReader("asset.txt");
-                    br = new BufferedReader(rw);
-
-                    assets = new ImageAsset[100];
-                    count = 0;
-
-                    String readLine = null; //파일 한줄 씩 읽기
-                    while ((readLine =br.readLine()) != null) {
-                        if (count >= assets.length) {
-                            break;
-                        }
-                        String[] Assetassets = readLine.split(",");
-
-                        String name = Assetassets[0];
-                        int fileSize = Integer.parseInt(Assetassets[1]);
-                        String resolution = Assetassets[2];
-
-                        ImageAsset newAsset = new ImageAsset(name, fileSize,resolution);
-                        assets[count] = newAsset;
-                        count = count + 1;
-
-                    }
-                catch (IOException e){
-                    System.out.println(e);
-                }finally{
-                    try {
-                        rw.close();
-                    } catch (IOException e) {
-                    }
-                    try {
-                        br.close();
-                    } catch (IOException e) {
-                    }
-                }
-            }
 
     public void main() {
+        loadFromFile();
+
         while (true) {
             System.out.println("1. 이미지 자산 등록 ");
             System.out.println("2. 전체 목록 조회");
@@ -130,14 +164,14 @@ public class AssetManager { //자산등록, 목록 조회, 저장, 불러오기
             System.out.println("4.자산 정보 불러오기");
             System.out.println("5. 종료");
 
-            int selNum = 0;
+            int selNum;
             try {
                 selNum = Integer.parseInt(scanner.nextLine());
+            } catch (NumberFormatException e) {
+               System.out.println("숫자를 입력하세요");
+               continue;
             }
-                catch (Exception e) {
-                    //잘못된 입력 처리
-                }
-                switch (selNum) {
+            switch (selNum) {
                 case 1:
                     addAsset();
                     break;
@@ -151,12 +185,17 @@ public class AssetManager { //자산등록, 목록 조회, 저장, 불러오기
                     loadFromFile();
                     break;
                 case 5:
-                    saveToFile();
-                    System.out.println("프로그램 종료");
-                    return;
-                default:
+                    if (saveToFile()) {
+                        System.out.println("프로그램 종료");
+                        return;
+                    }
+                    System.out.println("저장에 실패하였습니다. 메뉴로 돌아갑니다.");
                     break;
+                default:
+                    System.out.println("1~5번 중에 선택하세요.");
+                    break;
+                }
             }
         }
     }
-}
+
