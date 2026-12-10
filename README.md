@@ -130,4 +130,9 @@
   - 배열의 데이터를 순회하며 파일에 저장하는 예제 · [파일·함수·배열을 파일에 저장하기](https://weiqing.tistory.com/116)
   - `File.exists()`를 사용한 저장 파일 확인 · [파일 Class](https://weiqing.tistory.com/113)
   - 쉼표로 구분된 파일 내용을 `split()`으로 나누고 객체로 복원하는 예제 · [[JAVA] 학생정보 출력 프로그램](https://0206cho.tistory.com/99)
+  - `ImageAsset`의 부모 생성자 호출과 메서드 재정의 · [[JAVA] 오버라이딩(overriding)과 슈퍼(super)](https://dev-story93.tistory.com/32)
+  - `ImageAsset[]`처럼 객체를 배열에 저장하고 `for`문으로 조회하기 · [[JAVA] 배열과 클래스의 관계](https://coding-ha-da.tistory.com/28)
+  - `while (true)`와 `switch`로 메뉴를 반복하고 `default`로 잘못된 번호 처리하기 · [Java 기초 6 - 메서드](https://eleunadeu.tistory.com/20)
+  - `saveToFile()`과 `loadFromFile()`처럼 배열을 텍스트 파일에 저장하고 한 줄씩 읽기 · [파일·함수·배열 파일 완성판](https://weiqing.tistory.com/123)
+  - `split()`에 `-1`을 전달해 해상도가 빈 값이어도 마지막 필드 유지하기 · [[JAVA] split() 메서드 정복하기](https://geniusjun4663.tistory.com/45)
 - **AI 활용 범위:** ChatGPT를 활용하여 프로젝트의 기능 범위, 운영 규칙, 클래스별 역할과 보고서 초안을 정리했다. 코드는 직접 작성하고, 동작 확인과 회고는 실제 개발 결과를 바탕으로 작성할 예정이다.
