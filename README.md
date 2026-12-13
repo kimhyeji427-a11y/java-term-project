@@ -233,7 +233,7 @@ count = count + 1;
 
 ### Git 커밋 수 및 이력 링크
 
-- **Git 커밋 수** · `main` 브랜치 기준 31회 (프로젝트와 관련 없는 첫 커밋 제외)
+- **Git 커밋 수** · 12월 10일까지 23회 / 12월 13일 기준 33회
 - **커밋 이력:** [GitHub 커밋 이력 확인](https://github.com/kimhyeji427-a11y/java-term-project/commits/main/)
 
 ### 참고 자료 및 문서 작성 시 AI 활용 범위
