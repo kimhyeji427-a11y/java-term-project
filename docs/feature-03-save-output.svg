@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="435" height="245" viewBox="0 0 435 245" role="img" aria-labelledby="title">
+<title id="title">자산 정보 저장 실행 출력</title>
+<rect width="435" height="245" rx="12" fill="#101820"/>
+<path d="M12 0h411a12 12 0 0 1 12 12v54H0V12A12 12 0 0 1 12 0Z" fill="#20374a"/>
+<text x="21" y="44" fill="#fff" font-family="Malgun Gothic, Noto Sans CJK KR, Apple SD Gothic Neo, sans-serif" font-weight="700" font-size="29">자산 정보 저장</text>
+<g font-family="Cascadia Mono, Consolas, Malgun Gothic, Noto Sans CJK KR, monospace" font-size="27" font-weight="600">
+<text x="21" y="100" fill="#f5f7fa">3. 자산 정보 저장</text>
+<text x="21" y="138" fill="#9affcc">&gt; 3</text>
+<text x="21" y="176" fill="#b7d6ef">asset.txt</text>
+<text x="21" y="214" fill="#f5f7fa">포스터,64,1920x1080</text>
+</g>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="435" height="397" viewBox="0 0 435 397" role="img" aria-labelledby="title">
+<title id="title">자산 정보 불러오기 실행 출력</title>
+<rect width="435" height="397" rx="12" fill="#101820"/>
+<path d="M12 0h411a12 12 0 0 1 12 12v54H0V12A12 12 0 0 1 12 0Z" fill="#20374a"/>
+<text x="21" y="44" fill="#fff" font-family="Malgun Gothic, Noto Sans CJK KR, Apple SD Gothic Neo, sans-serif" font-weight="700" font-size="29">자산 정보 불러오기</text>
+<g font-family="Cascadia Mono, Consolas, Malgun Gothic, Noto Sans CJK KR, monospace" font-size="27" font-weight="600">
+<text x="21" y="100" fill="#f5f7fa">4.자산 정보 불러오기</text>
+<text x="21" y="138" fill="#9affcc">&gt; 4</text>
+<text x="21" y="176" fill="#f5f7fa">2. 전체 목록 조회</text>
+<text x="21" y="214" fill="#9affcc">&gt; 2</text>
+<text x="21" y="252" fill="#f5f7fa">자산 목록</text>
+<text x="21" y="290" fill="#f5f7fa">이름:포스터</text>
+<text x="21" y="328" fill="#f5f7fa">파일용량:64KB</text>
+<text x="21" y="366" fill="#f5f7fa">해상도:1920x1080</text>
+</g>
+</svg>

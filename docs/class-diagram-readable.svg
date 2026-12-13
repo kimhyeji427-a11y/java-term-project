@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="550" height="1153" viewBox="0 0 550 1153" role="img" aria-labelledby="title">
+<title id="title">디지털 자산 관리 시스템 클래스 다이어그램</title>
+<rect width="550" height="1153" rx="12" fill="#f5f8fc"/>
+<rect x="18" y="20" width="514" height="300" rx="8" fill="#fff" stroke="#7890a9" stroke-width="2"/>
+<path d="M26 21h498a7 7 0 0 1 7 7v49H19v-49a7 7 0 0 1 7 -7Z" fill="#deebf7"/>
+<path d="M18 77h514 M18 164h514" fill="none" stroke="#7890a9" stroke-width="2"/>
+<text x="275" y="59" text-anchor="middle" font-family="Malgun Gothic, Noto Sans CJK KR, Apple SD Gothic Neo, sans-serif" fill="#142d49" font-size="31" font-weight="700">Asset</text>
+<g font-family="Cascadia Mono, Consolas, Malgun Gothic, Noto Sans CJK KR, monospace" font-size="26" fill="#193049">
+<text x="41" y="113"># name: String</text>
+<text x="41" y="147"># fileSize: int</text>
+<text x="41" y="200"># Asset(String, int)</text>
+<text x="41" y="234">+ getName(): String</text>
+<text x="41" y="268">+ getFileSize(): int</text>
+<text x="41" y="302">+ showInfo(): void</text>
+</g>
+<rect x="18" y="405" width="514" height="266" rx="8" fill="#fff" stroke="#7890a9" stroke-width="2"/>
+<path d="M26 406h498a7 7 0 0 1 7 7v49H19v-49a7 7 0 0 1 7 -7Z" fill="#deebf7"/>
+<path d="M18 462h514 M18 515h514" fill="none" stroke="#7890a9" stroke-width="2"/>
+<text x="275" y="444" text-anchor="middle" font-family="Malgun Gothic, Noto Sans CJK KR, Apple SD Gothic Neo, sans-serif" fill="#142d49" font-size="31" font-weight="700">ImageAsset</text>
+<g font-family="Cascadia Mono, Consolas, Malgun Gothic, Noto Sans CJK KR, monospace" font-size="26" fill="#193049">
+<text x="41" y="498">- resolution: String</text>
+<text x="41" y="551">+ ImageAsset(String, int, String)</text>
+<text x="41" y="585">+ getResolution(): String</text>
+<text x="41" y="619">+ setResolution(String): void</text>
+<text x="41" y="653">+ showInfo(): void</text>
+</g>
+<rect x="18" y="765" width="514" height="368" rx="8" fill="#fff" stroke="#7890a9" stroke-width="2"/>
+<path d="M26 766h498a7 7 0 0 1 7 7v49H19v-49a7 7 0 0 1 7 -7Z" fill="#deebf7"/>
+<path d="M18 822h514 M18 943h514" fill="none" stroke="#7890a9" stroke-width="2"/>
+<text x="275" y="804" text-anchor="middle" font-family="Malgun Gothic, Noto Sans CJK KR, Apple SD Gothic Neo, sans-serif" fill="#142d49" font-size="31" font-weight="700">AssetManager</text>
+<g font-family="Cascadia Mono, Consolas, Malgun Gothic, Noto Sans CJK KR, monospace" font-size="26" fill="#193049">
+<text x="41" y="858">- assets: ImageAsset[]</text>
+<text x="41" y="892" text-decoration="underline">- scanner: Scanner</text>
+<text x="41" y="926">- count: int</text>
+<text x="41" y="979">+ addAsset(): void</text>
+<text x="41" y="1013">+ showAllAssets(): void</text>
+<text x="41" y="1047">+ saveToFile(): boolean</text>
+<text x="41" y="1081">+ loadFromFile(): void</text>
+<text x="41" y="1115">+ main(): void</text>
+</g>
+<g stroke="#395976" stroke-width="3" fill="#fff">
+<path d="M275 345V405" fill="none"/>
+<path d="M275 320l-14 25h28z"/>
+<path d="M275 671V736" fill="none"/>
+<path d="M275 736l-12 14 12 15 12-15z"/>
+</g>
+<g font-family="Malgun Gothic, Noto Sans CJK KR, Apple SD Gothic Neo, sans-serif" font-size="24" font-weight="700" fill="#284b6e">
+<text x="305" y="377">상속</text>
+<text x="307" y="725">배열에 보관</text>
+<text x="184" y="698">0..100</text>
+<text x="231" y="753">1</text>
+</g>
+</svg>
