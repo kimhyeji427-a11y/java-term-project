@@ -55,6 +55,37 @@
 
 `ImageAsset`은 `Asset`을 상속하고, `AssetManager`는 `ImageAsset` 객체를 배열에 최대 100개까지 보관한다.
 
+### 순차 다이어그램
+
+#### 이미지 자산 등록
+
+```mermaid
+sequenceDiagram
+    actor U as 사용자
+    participant M as AssetManager
+    participant I as ImageAsset
+    participant A as Asset
+
+    U->>M: 메뉴 1 선택
+    M->>M: main()에서 addAsset() 호출
+    M-->>U: 이미지 이름 요청
+    U->>M: 이름 입력
+    Note over M: 빈 이름, 중복 이름, 등록 한도 확인
+    M-->>U: 용량 요청
+    U->>M: 용량 입력
+    Note over M: 용량이 양의 정수인지 확인
+    M-->>U: 해상도 요청
+    U->>M: 해상도 입력
+    M->>I: new ImageAsset(name, fileSize, resolution)
+    I->>A: super(name, fileSize)
+    A-->>I: 이름과 용량 초기화 완료
+    I->>I: 해상도 저장
+    I-->>M: 객체 생성 완료
+    M->>M: 배열의 빈 칸에 객체 저장
+    M-->>U: 등록 완료 안내
+    M->>M: count 증가
+```
+
 ### 설계 이유
 
 - `Asset`에는 자산의 공통 정보를 모아 중복된 코드를 줄이도록 했다.
@@ -63,6 +94,104 @@
 - `AssetManager`에 `main()`을 작성하여 총 세 개의 Java 파일로 구성했다.
 
 ## 03 ·  동작 확인
+
+### 주요 기능별 구현
+
+실행 화면은 IntelliJ IDEA에서 프로그램을 실행해 Run 창의 입력값과 처리 결과를 캡처한 것이다. 저장 화면에는 생성된 `asset.txt`의 내용도 함께 표시했다.
+
+#### 1. 이미지 자산 등록
+
+- **기능명 및 설명** — 메뉴 `1`에서 이름, 용량, 해상도를 입력해 이미지 자산을 등록한다. 빈 이름, 중복 이름, 양의 정수가 아닌 용량은 등록할 수 없다. 등록 한도는 100개다.
+- **핵심 코드와 설명** — 입력값 검사를 통과하면 `ImageAsset`을 만들고 배열의 첫 빈 칸에 저장한다. 등록에 성공하면 `count`를 1 증가시킨다.
+
+```java
+ImageAsset newAsset = new ImageAsset(name, fileSize, resolution); //객체 생성
+
+for (int i = 0; i < assets.length; i++) { //배열의 빈 자리에 저장
+    if (assets[i] == null) {
+        assets[i] = newAsset;
+        System.out.println("결과: 등록되었습니다.");
+        count = count + 1; //저장 성공 0 -> +1
+        break;
+    }
+}
+```
+
+**실행 화면**
+
+![메뉴 1에서 포스터의 이름, 용량과 해상도를 입력한 뒤 등록이 완료된 실행 결과](docs/feature-01-register.png)
+
+**결과** — 메뉴 `1`에서 포스터 · `64 KB` · `1920x1080` 입력 → 등록 완료.
+
+#### 2. 전체 목록 조회
+
+- **기능명 및 설명** — 메뉴 `2`를 선택하면 등록한 이미지의 이름, 파일 용량, 해상도를 조회한다. 목록이 비어 있으면 안내 문구를 출력한다.
+- **핵심 코드와 설명** — 배열의 각 칸을 확인하며 객체가 있는 칸에서 `showInfo()`를 호출한다. 변수의 타입은 `Asset`이고 실제 객체는 `ImageAsset`이므로, 재정의한 `showInfo()`가 실행되어 해상도도 표시된다.
+
+```java
+boolean hasAsset = false;
+for (int i = 0; i < assets.length; i++) {
+    if (assets[i] != null) {
+        Asset asset = assets[i];
+        asset.showInfo();
+        hasAsset = true;
+    }
+}
+if (!hasAsset) { //동록된 자산이 없을 경우
+    System.out.println("등록된 자산이 없습니다.");
+}
+```
+
+**실행 화면**
+
+![메뉴 2에서 포스터, 64KB, 1920x1080이 표시된 실행 결과](docs/feature-02-list.png)
+
+**결과** — 메뉴 `2` 입력 → 포스터의 이름, 파일 용량, 해상도 표시.
+
+#### 3. 자산 정보 저장
+
+- **기능명 및 설명** — 메뉴 `3`을 선택하면 현재 목록을 `asset.txt`에 저장한다. 메뉴 `5`에서는 저장이 성공하면 프로그램을 종료한다.
+- **핵심 코드와 설명** — 등록된 자산의 이름, 용량, 해상도를 쉼표로 연결하고, `BufferedWriter`로 자산마다 한 줄씩 파일에 쓴다.
+
+```java
+String content = asset.getName();
+content = content + "," + asset.getFileSize();
+content = content + "," + asset.getResolution();
+
+bw.write(content);
+bw.newLine();
+```
+
+**실행 화면**
+
+![메뉴 3을 선택하고 asset.txt에서 포스터,64,1920x1080을 확인한 실행 결과](docs/feature-03-save.png)
+
+**결과** — 메뉴 `3` 입력 → `asset.txt`에 `포스터,64,1920x1080` 저장.
+
+#### 4. 자산 정보 불러오기
+
+- **기능명 및 설명** — 시작할 때와 메뉴 `4`를 선택했을 때 `asset.txt`를 읽어 목록을 복원한다. 파일이 없으면 불러오기 없이 메뉴가 열린다.
+- **핵심 코드와 설명** — 파일에서 읽은 한 줄을 쉼표로 나눈 뒤 용량을 정수로 바꾸고 `ImageAsset`을 만들어 배열에 넣는다. `split()`에 `-1`을 넣어 해상도가 비어 있어도 마지막 칸을 유지한다.
+
+```java
+String[] Assetassets = readLine.split(",",-1);
+
+String name = Assetassets[0];
+int fileSize = Integer.parseInt(Assetassets[1]);
+String resolution = Assetassets[2];
+
+ImageAsset newAsset = new ImageAsset(name, fileSize, resolution);
+assets[count] = newAsset;
+count = count + 1;
+```
+
+**실행 화면**
+
+![재실행 후 메뉴 4로 불러오고 메뉴 2에서 저장한 포스터 정보가 표시된 실행 결과](docs/feature-04-load.png)
+
+**결과** — 재실행 후 메뉴 `4`로 불러오고 `2`로 조회 → 저장한 포스터 정보 표시.
+
+### 테스트 결과
 
 | 확인할 상황 | 예상 결과 | 실제 결과 |
 |---|---|---|
