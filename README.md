@@ -97,7 +97,7 @@ sequenceDiagram
 
 ### 주요 기능별 구현
 
-각 실행 화면의 큰 글씨 이미지는 Java 프로그램을 실행해 확인한 입력과 출력을 정리한 것이다. 각 항목의 링크에서 실제 IntelliJ 실행 화면도 볼 수 있다.
+아래 실행 화면은 IntelliJ IDEA에서 프로그램을 실행하며 직접 캡처했다. 저장 화면에는 생성된 `asset.txt`의 내용도 함께 표시했다.
 
 #### 1. 이미지 자산 등록
 
@@ -119,9 +119,7 @@ for (int i = 0; i < assets.length; i++) { //배열의 빈 자리에 저장
 
 **실행 화면**
 
-![메뉴 1에서 포스터의 이름, 용량과 해상도를 입력한 뒤 등록이 완료된 실행 결과](docs/feature-01-register-output.svg)
-
-[IntelliJ 실행 화면 원본](docs/feature-01-register.png)
+![메뉴 1에서 포스터의 이름, 용량과 해상도를 입력한 뒤 등록이 완료된 실행 결과](docs/feature-01-register.png)
 
 **결과** — 메뉴 `1`에서 포스터 · `64 KB` · `1920x1080` 입력 → 등록 완료.
 
@@ -146,9 +144,7 @@ if (!hasAsset) { //동록된 자산이 없을 경우
 
 **실행 화면**
 
-![메뉴 2에서 포스터, 64KB, 1920x1080이 표시된 실행 결과](docs/feature-02-list-output.svg)
-
-[IntelliJ 실행 화면 원본](docs/feature-02-list.png)
+![메뉴 2에서 포스터, 64KB, 1920x1080이 표시된 실행 결과](docs/feature-02-list.png)
 
 **결과** — 메뉴 `2` 입력 → 포스터의 이름, 파일 용량, 해상도 표시.
 
@@ -168,9 +164,7 @@ bw.newLine();
 
 **실행 화면**
 
-![메뉴 3을 선택하고 asset.txt에서 포스터,64,1920x1080을 확인한 실행 결과](docs/feature-03-save-output.svg)
-
-[IntelliJ 실행 화면 원본](docs/feature-03-save.png)
+![메뉴 3을 선택하고 asset.txt에서 포스터,64,1920x1080을 확인한 실행 결과](docs/feature-03-save.png)
 
 **결과** — 메뉴 `3` 입력 → `asset.txt`에 `포스터,64,1920x1080` 저장.
 
@@ -193,9 +187,7 @@ count = count + 1;
 
 **실행 화면**
 
-![재실행 후 메뉴 4로 불러오고 메뉴 2에서 저장한 포스터 정보가 표시된 실행 결과](docs/feature-04-load-output.svg)
-
-[IntelliJ 실행 화면 원본](docs/feature-04-load.png)
+![재실행 후 메뉴 4로 불러오고 메뉴 2에서 저장한 포스터 정보가 표시된 실행 결과](docs/feature-04-load.png)
 
 **결과** — 재실행 후 메뉴 `4`로 불러오고 `2`로 조회 → 저장한 포스터 정보 표시.
 
