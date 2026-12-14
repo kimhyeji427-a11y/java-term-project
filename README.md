@@ -51,7 +51,7 @@
 
 ### 클래스 다이어그램
 
-![Asset, ImageAsset, AssetManager의 클래스 다이어그램](docs/class-diagram-readable.svg)
+![Asset, ImageAsset, AssetManager의 클래스 다이어그램](docs/class-diagram.jpg)
 
 `ImageAsset`은 `Asset`을 상속하고, `AssetManager`는 `ImageAsset` 객체를 배열에 최대 100개까지 보관한다.
 
@@ -254,4 +254,4 @@ count = count + 1;
   - `while (true)`와 `switch`로 메뉴를 반복하고 `default`로 잘못된 번호 처리하기 · [Java 기초 6 - 메서드](https://eleunadeu.tistory.com/20)
   - `saveToFile()`과 `loadFromFile()`처럼 배열을 텍스트 파일에 저장하고 한 줄씩 읽기 · [파일·함수·배열 파일 완성판](https://weiqing.tistory.com/123)
   - `split()`에 `-1`을 전달해 해상도가 빈 값이어도 마지막 필드 유지하기 · [[JAVA] split() 메서드 정복하기](https://geniusjun4663.tistory.com/45)
-- **AI 활용 범위:** ChatGPT를 활용하여 프로젝트의 기능 범위, 운영 규칙, 클래스별 역할과 보고서 초안을 정리했다. 코드는 직접 작성했고, 동작 확인과 회고는 실제 개발 결과를 바탕으로 작성했다.
+- **AI 활용 범위:** ChatGPT를 활용하여 프로젝트의 기능 범위, 운영 규칙, 클래스별 역할과 보고서 초안을 정리했다. 코드는 참고 자료에 정리한 Java 블로그 글을 참고해 작성했다. 동작 확인과 회고는 실제 개발 결과를 바탕으로 작성했다.
